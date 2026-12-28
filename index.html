@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroPoint — Post-Quantum Token Launchpad</title>
+<meta name="description" content="ZeroPoint is a post-quantum testnet token launchpad on GIWA Sepolia. Launch tokens on a bonding curve, trade, and track graduation. Testnet only — no real funds.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="30" height="30">
+        <circle cx="24" cy="24" r="4.5" fill="currentColor"/>
+        <ellipse cx="24" cy="24" rx="20" ry="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <ellipse cx="24" cy="24" rx="20" ry="8.5" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(60 24 24)"/>
+        <ellipse cx="24" cy="24" rx="20" ry="8.5" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(120 24 24)"/>
+      </svg>
+    </span>
+    <div>
+      <h1>ZeroPoint</h1>
+      <p class="tagline">Post-Quantum Launchpad</p>
+    </div>
+  </div>
+  <div class="wallet-box">
+    <span id="net-badge" class="badge badge-warn">未连接 / Not connected</span>
+    <button id="btn-connect" class="btn btn-primary">连接钱包 / Connect</button>
+  </div>
+</header>
+
+<div class="banner">
+  <strong>Testnet only.</strong> ZeroPoint 运行于 GIWA Sepolia（chain 91342）。这里的代币没有真实价值，
+  以 WETH 为计价资产，用测试网 ETH 支付 gas。请勿发送真实资金。
+</div>
+
+<main>
+
+  <section class="hero">
+    <span class="eyebrow">GIWA SEPOLIA · BONDING CURVE LAUNCHPAD</span>
+    <h2 class="hero-title">Launch the next<br><span class="grad">quantum token</span></h2>
+    <p class="hero-sub">在零知识曲线上，一键发射属于你的代币 —— 部署 bonding curve、交易、毕业上池，全程 testnet。</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="#launch-card">🚀 Launch a token</a>
+      <a class="btn btn-ghost btn-lg" href="#launches">浏览代币 / Browse</a>
+    </div>
+  </section>
+
+  <section class="spotlight" id="spotlight">
+    <div class="section-head">
+      <h2>Graduation Spotlight</h2>
+      <p class="muted">已毕业并注入流动性池的 token。</p>
+    </div>
+    <div class="spot-grid">
+      <article class="spot-card">
+        <div class="spot-img" style="--img:linear-gradient(135deg,#00d4ff,#8b5cf6)">Z</div>
+        <div class="spot-body">
+          <div class="spot-name">ZeroPoint <span class="spot-sym">ZERO</span></div>
+          <div class="spot-mcap">市值 $128.4K</div>
+          <div class="progress"><div class="progress-bar" style="width:100%"></div></div>
+          <div class="spot-row"><span class="spot-pct">100%</span><span class="spot-status">已毕业 Graduated</span></div>
+        </div>
+      </article>
+      <article class="spot-card">
+        <div class="spot-img" style="--img:linear-gradient(135deg,#8b5cf6,#ff5c9e)">Q</div>
+        <div class="spot-body">
+          <div class="spot-name">Qubit Coin <span class="spot-sym">QUBIT</span></div>
+          <div class="spot-mcap">市值 $86.2K</div>
+          <div class="progress"><div class="progress-bar" style="width:100%"></div></div>
+          <div class="spot-row"><span class="spot-pct">100%</span><span class="spot-status">已毕业 Graduated</span></div>
+        </div>
+      </article>
+      <article class="spot-card">
+        <div class="spot-img" style="--img:linear-gradient(135deg,#00e0a4,#00d4ff)">N</div>
+        <div class="spot-body">
+          <div class="spot-name">Neon Nexus <span class="spot-sym">NEON</span></div>
+          <div class="spot-mcap">市值 $64.9K</div>
+          <div class="progress"><div class="progress-bar" style="width:98%"></div></div>
+          <div class="spot-row"><span class="spot-pct">98%</span><span class="spot-status">已毕业 Graduated</span></div>
+        </div>
+      </article>
+      <article class="spot-card">
+        <div class="spot-img" style="--img:linear-gradient(135deg,#7c4dff,#00d4ff)">V</div>
+        <div class="spot-body">
+          <div class="spot-name">Void Token <span class="spot-sym">VOID</span></div>
+          <div class="spot-mcap">市值 $52.1K</div>
+          <div class="progress"><div class="progress-bar" style="width:97%"></div></div>
+          <div class="spot-row"><span class="spot-pct">97%</span><span class="spot-status">已毕业 Graduated</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="card" id="config-card">
+    <h2>平台配置 <span id="core-badge" class="badge">checking contracts…</span></h2>
+    <p class="muted">所有在此发射的 token 共享同一份 ZeroPoint 平台 Config —— 一份 Config 定义曲线、手续费与毕业规则。</p>
+    <dl class="kv" id="config-kv">
+      <div><dt>Config ID</dt><dd id="cfg-id">—</dd></div>
+      <div><dt>状态 Status</dt><dd id="cfg-enabled">—</dd></div>
+      <div><dt>Owner</dt><dd id="cfg-owner">—</dd></div>
+      <div><dt>计价资产 Quote</dt><dd id="cfg-quote">—</dd></div>
+      <div><dt>Token 精度 Decimals</dt><dd id="cfg-decimals">—</dd></div>
+      <div><dt>毕业阈值 Threshold</dt><dd id="cfg-threshold">—</dd></div>
+      <div><dt>单次总供应 Supply</dt><dd id="cfg-supply">—</dd></div>
+      <div><dt>Cliff fee</dt><dd id="cfg-fee">—</dd></div>
+      <div><dt>发射费 Launch fee</dt><dd id="cfg-createfee">—</dd></div>
+    </dl>
+  </section>
+
+  <section class="card" id="launch-card">
+    <h2>发射代币 / Launch a token</h2>
+    <p class="muted">一笔交易即创建新 token 及其毕业前 bonding curve（ALC），你将成为该 token 的 Creator。此 Config 下发射仅需 gas，无协议费。</p>
+    <form id="form-launch">
+      <label>Token 名称
+        <input id="in-name" type="text" placeholder="e.g. Giwa Cat" maxlength="64" required>
+      </label>
+      <label>Symbol
+        <input id="in-symbol" type="text" placeholder="e.g. GCAT" maxlength="16" required>
+      </label>
+      <label>Metadata URI
+        <input id="in-meta" type="text" value="https://example.com/giwapad-token.json" maxlength="256">
+      </label>
+      <button type="submit" class="btn btn-primary" id="btn-launch">🚀 发射 token</button>
+    </form>
+    <div id="launch-result" class="result" hidden></div>
+  </section>
+
+  <section class="card" id="trade-card">
+    <h2>交易 &amp; 毕业 / Trade &amp; Graduate</h2>
+    <div class="load-row">
+      <label class="grow">选择已发射 token
+        <select id="sel-launch"></select>
+      </label>
+      <label class="grow">…或粘贴曲线地址
+        <input id="in-curve" type="text" placeholder="0x…" maxlength="42">
+      </label>
+      <button id="btn-load-curve" class="btn">加载曲线 / Load curve</button>
+    </div>
+
+    <div id="curve-box" hidden>
+      <div class="curve-head">
+        <h3 id="curve-title">—</h3>
+      </div>
+      <dl class="kv">
+        <div><dt>状态 Status</dt><dd id="cv-status">—</dd></div>
+        <div><dt>Token</dt><dd id="cv-token">—</dd></div>
+        <div><dt>Creator</dt><dd id="cv-creator">—</dd></div>
+        <div><dt>Curve fee</dt><dd id="cv-fee">—</dd></div>
+        <div><dt>已募 Quote raised</dt><dd id="cv-raised">—</dd></div>
+        <div><dt>指示价 Price</dt><dd id="cv-price">—</dd></div>
+        <div><dt>毕业池 Pool</dt><dd id="cv-pool">—</dd></div>
+      </dl>
+      <div class="progress"><div id="cv-progress-bar" class="progress-bar" style="width:0%"></div></div>
+      <p class="muted" id="cv-progress-label">—</p>
+
+      <div class="balances">
+        <span>ETH <strong id="bal-eth">—</strong></span>
+        <span>WETH <strong id="bal-weth">—</strong></span>
+        <span><span id="bal-token-sym">Token</span> <strong id="bal-token">—</strong></span>
+        <button id="btn-refresh" class="btn btn-small">刷新 / Refresh</button>
+      </div>
+
+      <div class="trade-grid">
+        <div class="trade-box">
+          <h4>用 WETH 买入 / Buy</h4>
+          <label>支付 (WETH)
+            <input id="in-buy" type="text" inputmode="decimal" placeholder="0.001">
+          </label>
+          <p class="quote" id="quote-buy">—</p>
+          <button id="btn-buy" class="btn btn-buy">买入 Buy</button>
+        </div>
+        <div class="trade-box">
+          <h4>卖出 token / Sell</h4>
+          <label>支付 (<span id="sell-sym">tokens</span>)
+            <input id="in-sell" type="text" inputmode="decimal" placeholder="1000">
+          </label>
+          <p class="quote" id="quote-sell">—</p>
+          <button id="btn-sell" class="btn btn-sell">卖出 Sell</button>
+        </div>
+        <div class="trade-box">
+          <h4>Wrap ETH → WETH</h4>
+          <p class="muted">买入需要 WETH，先 wrap 一点测试网 ETH。</p>
+          <label>数量 (ETH)
+            <input id="in-wrap" type="text" inputmode="decimal" placeholder="0.002">
+          </label>
+          <button id="btn-wrap" class="btn">Wrap</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="launches-card">
+    <div class="section-head">
+      <h2>Launches</h2>
+      <p class="muted">Featured token + 你在本浏览器发射的 token（存于 localStorage）。</p>
+    </div>
+    <ul id="launch-list" class="launch-list"></ul>
+  </section>
+
+  <section class="card" id="log-card">
+    <div class="section-head">
+      <h2>活动日志 / Activity log</h2>
+    </div>
+    <ol id="log" class="log"></ol>
+  </section>
+
+  <footer class="muted">
+    ZeroPoint · GIWA Sepolia testnet · Ammora SDK 0.3.9 · Config #56 ·
+    <a href="https://sepolia-explorer.giwa.io" target="_blank" rel="noopener">Explorer</a> ·
+    <a href="https://docs.ammora.org/guides/launchpad" target="_blank" rel="noopener">Ammora launchpad guide</a>
+  </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
